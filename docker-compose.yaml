@@ -1,0 +1,35 @@
+name: plop-web
+
+x-lighthouse:
+  deploy: releases                               # deployed on each version tag
+
+services:
+  plop-web:
+    build: .
+    container_name: plop-web
+    command: ["/plop-web", "serve"]
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    expose: ["3115"]                             # on the spark network only, never published
+    # No public-url label: plop.mobasity.com is shared with the Plop server, which names it.
+    environment:
+      - APP_ENV=prod
+      - PLOP_WEB_VERSION=${LIGHTHOUSE_DEPLOY_VERSION:-dev}
+      - PLOP_WEB_ADDR=:3115
+      - PLOP_WEB_REPO=lsariol/plop-desktop       # whose GitHub Releases hold the installer and updates
+      - LOG_LEVEL=info
+    healthcheck:
+      test: ["CMD", "/plop-web", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks: [spark]
+
+networks:
+  spark:
+    external: true
