@@ -1,0 +1,9 @@
+# Local runs
+.dev/
+.env
+
+# Builds
+/plop-web
+/plop-web.exe
+*.test
+*.out
