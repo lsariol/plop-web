@@ -15,7 +15,7 @@ from your phone to your Windows PC, at plop.mobasity.com.
   `releases.win.json`, to the newest.
 - `/privacy` says what the server can and can't see.
 - No cookies, scripts, analytics, request logs or requests to other sites, with a strict content
-  security policy. Light and dark, following the visitor's system.
+  security policy.
 
 A release counts once it has both `Plop-win-Setup.exe` and `releases.win.json`; drafts and
 pre-releases are left out. The site asks GitHub at most every ten minutes, without a token.
