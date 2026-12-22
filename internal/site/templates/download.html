@@ -1,0 +1,47 @@
+{{define "title"}}Download Plop for Windows{{end}}
+{{define "content"}}
+<section class="hero">
+  <h1>Download Plop for Windows</h1>
+  {{if .Found}}
+  <p>Version {{.Release.Version}}, released {{.Release.Date}}.</p>
+  <div class="actions one">
+    <a class="btn" href="{{.Download}}">Download {{.Installer}}</a>
+  </div>
+  <p class="note">{{.Release.MB}} · Windows 10 and 11 · installs for your user account only</p>
+  {{else if .Unreachable}}
+  <div class="status" role="status">
+    <p><strong>The download can't be looked up right now.</strong></p>
+    <p>The installer is kept on GitHub, which didn't answer. Try again in a minute or two.</p>
+  </div>
+  <div class="actions one"><a class="btn btn-outline" href="/download">Try again</a></div>
+  {{else}}
+  <div class="status" role="status">
+    <p><strong>The installer isn't out yet.</strong></p>
+    <p>It will appear here as soon as the first version is released.</p>
+  </div>
+  <div class="actions one"><a class="btn btn-outline" href="/">Back to the start</a></div>
+  {{end}}
+</section>
+
+<section class="card" aria-labelledby="warning">
+  <h2 id="warning">Windows will warn you</h2>
+  <p>The installer isn't code-signed yet, so Windows can't tell who made it. When you open it, expect a blue window like this:</p>
+  <figure>
+    <div class="smartscreen" role="img" aria-label="A blue Windows window titled Windows protected your PC. It names the app Plop-win-Setup.exe and the publisher as unknown, with a More info link and then a Run anyway button.">
+      <p class="ss-title">Windows protected your PC</p>
+      <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+      <p class="ss-link">More info</p>
+      <p>App: {{.Installer}}<br>Publisher: Unknown publisher</p>
+      <p class="ss-buttons"><span>Run anyway</span><span>Don't run</span></p>
+    </div>
+    <figcaption>A drawing of the warning. The wording can differ a little between Windows versions.</figcaption>
+  </figure>
+  <h3>How to continue</h3>
+  <ol class="steps">
+    <li><p>Check that you downloaded the file from this page and that it's named <code>{{.Installer}}</code>.</p></li>
+    <li><p>Select <strong>More info</strong>.</p></li>
+    <li><p>Select <strong>Run anyway</strong>.</p></li>
+  </ol>
+  <p>Your browser may also say the file isn't commonly downloaded. Choose to keep it.</p>
+</section>
+{{end}}

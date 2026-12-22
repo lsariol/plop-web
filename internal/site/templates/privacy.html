@@ -1,0 +1,34 @@
+{{define "title"}}Plop privacy{{end}}
+{{define "content"}}
+<article class="card">
+  <h1>Privacy</h1>
+  <p>What Plop can and can't see, in plain words.</p>
+
+  <h2>What you send</h2>
+  <p>{{.Say.Encrypted}}</p>
+
+  <h2>What the server sees</h2>
+  <p>{{.Say.ServerSees}}</p>
+  <p>{{.Say.TagNames}}</p>
+
+  <h2>Your account</h2>
+  <p>{{.Say.Kept}}</p>
+
+  <h2>How long it's kept</h2>
+  <p>A send is deleted from the server once the receiving device has it. {{.Say.Expiry}}</p>
+
+  <h2>Direct connections</h2>
+  <p>{{.Say.Direct}}</p>
+  <p>{{.Say.STUN}}</p>
+
+  <h2>The web app</h2>
+  <p>{{.Say.WebCode}}</p>
+
+  <h2>This website</h2>
+  <p>These pages set no cookies, run no scripts, have no analytics and load nothing from other sites. The website keeps no record of your visits.</p>
+  <p>Traffic to this address passes through Cloudflare. The installer and its updates are downloaded from GitHub. Each of them sees your IP address and handles it under its own privacy policy.</p>
+
+  <h2>Questions</h2>
+  <p>Ask in the project's <a href="https://github.com/lsariol/plop/issues">issue tracker</a>. It's public, so leave out anything private.</p>
+</article>
+{{end}}
