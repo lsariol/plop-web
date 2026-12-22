@@ -287,8 +287,10 @@ func TestAssetsChangeAddressWithTheirContent(t *testing.T) {
 			t.Errorf("%s: %q", p, cc)
 		}
 	}
-	if ct := get(t, h, "/site/favicon.svg").Header().Get("Content-Type"); ct != "image/svg+xml" {
-		t.Errorf("svg is %q", ct)
+	for file, want := range map[string]string{"favicon.svg": "image/svg+xml", "figtree.woff2": "font/woff2"} {
+		if ct := get(t, h, "/site/"+file).Header().Get("Content-Type"); ct != want {
+			t.Errorf("%s is %q", file, ct)
+		}
 	}
 	if _, err := s.asset("nope.css"); err == nil {
 		t.Error("a missing file got a link")
