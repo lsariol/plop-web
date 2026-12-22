@@ -1,29 +1,17 @@
-/* The web app's look: near-black surfaces and a purple accent, with a light variant. */
+/* Plop's look: dark blue-gray surfaces like water at night, and copper for the main action. */
 
 :root {
-  --primary: #5B4FD9;
-  --primary-deep: #4A3FC4;
-  --bg: #0F0F13;
-  --bg-warm: #16161E;
-  --bg-card: #1C1C28;
-  --text: #E8E6F2;
-  --text-soft: #A8A4C4;
-  --link: #A9A0F7;
-  --border: #2A2A3E;
+  color-scheme: dark;
+  --primary: #F2A477;
+  --on-primary: #2E1204;
+  --bg: #0E1218;
+  --bg-warm: #161B24;
+  --bg-card: #1D2430;
+  --text: #F3F1ED;
+  --text-soft: #AEB8C6;
+  --link: #A9C8F2;
+  --border: #3C495C;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #F6F5FC;
-    --bg-warm: #FFFFFF;
-    --bg-card: #FFFFFF;
-    --text: #1B1A2A;
-    --text-soft: #55516F;
-    --link: #4A3FC4;
-    --border: #DCD9EE;
-    --shadow: 0 2px 8px rgba(40, 30, 100, 0.08);
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,19 +29,17 @@ body {
 
 a { color: var(--link); }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-header :focus-visible { outline-color: #fff; }
 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 20; padding: 8px 14px; background: var(--bg-card); border-radius: 10px; }
 
-header { background: linear-gradient(135deg, var(--primary-deep), var(--primary)); padding: 12px 20px; }
-header a { color: #fff; text-decoration: none; }
+header { background: var(--bg-warm); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+header a { color: var(--text); text-decoration: none; }
 .header-inner { max-width: 620px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; }
-.brand img, .hero-logo { border-radius: 24%; }
 header nav { display: flex; gap: 4px; }
 header nav a { padding: 8px 10px; border-radius: 10px; font-weight: 700; }
-header nav a:hover, header nav a[aria-current] { background: rgba(255, 255, 255, 0.16); }
+header nav a:hover, header nav a[aria-current] { background: var(--border); }
 
 main { flex: 1; width: 100%; max-width: 660px; margin: 0 auto; padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 20px; }
 
@@ -67,9 +53,9 @@ h1 { font-size: clamp(1.65rem, 6vw, 2.25rem); line-height: 1.15; letter-spacing:
 .actions.one { grid-template-columns: minmax(0, 360px); justify-content: center; }
 @media (max-width: 460px) { .actions { grid-template-columns: 1fr; } }
 
-.btn { display: flex; align-items: center; justify-content: center; padding: 13px 18px; border: 2px solid var(--primary); border-radius: 14px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; transition: filter 0.18s, transform 0.15s; }
-.btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-.btn-outline { background: transparent; color: var(--link); }
+.btn { display: flex; align-items: center; justify-content: center; padding: 13px 18px; border: 2px solid var(--primary); border-radius: 14px; background: var(--primary); color: var(--on-primary); font-weight: 700; text-decoration: none; transition: filter 0.18s, transform 0.15s; }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-outline { background: transparent; border-color: var(--link); color: var(--link); }
 
 .status { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
 
@@ -83,12 +69,12 @@ h1 { font-size: clamp(1.65rem, 6vw, 2.25rem); line-height: 1.15; letter-spacing:
 
 .steps { list-style: none; counter-reset: step; margin-top: 12px; display: flex; flex-direction: column; gap: 14px; }
 .steps li { counter-increment: step; position: relative; padding-left: 44px; min-height: 30px; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--border); color: var(--text); font-weight: 700; font-size: 0.9rem; }
 .facts { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 10px; }
 
 figure { margin-top: 14px; }
 figcaption { font-size: 0.85rem; color: var(--text-soft); margin-top: 8px; }
-/* Windows' own colors, the same in both themes. */
+/* Windows' own colors. */
 .smartscreen { background: #0067B8; color: #fff; padding: 22px 20px; border-radius: 8px; font-size: 0.92rem; }
 .smartscreen p { margin-top: 12px; }
 .smartscreen .ss-title { margin-top: 0; font-size: 1.35rem; font-weight: 300; line-height: 1.3; }
