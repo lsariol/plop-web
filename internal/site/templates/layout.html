@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{template "title" .}}</title>
 <meta name="description" content="{{.Say.Summary}}">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0F0F13" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F5FC" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E1218">
 <link rel="icon" href="{{asset "favicon.ico"}}" sizes="32x32">
 <link rel="icon" href="{{asset "favicon.svg"}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{asset "apple-touch-icon.png"}}">
@@ -17,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="header-inner">
-    <a class="brand" href="/"><img src="{{asset "plop.png"}}" alt="" width="34" height="34"><span>Plop</span></a>
+    <a class="brand" href="/"><img src="{{asset "logo-small.svg"}}" alt="" width="34" height="34"><span>Plop</span></a>
     <nav aria-label="Main">
       <a href="/download"{{if eq .Path "/download"}} aria-current="page"{{end}}>Download</a>
       <a href="/login">Sign in</a>
