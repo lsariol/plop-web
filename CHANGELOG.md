@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1 (2026-12-23)
+
+### Fixed
+
+- "Sign in" opens the web app again. It led to an address that Plop v0.5.0 no longer has.
+
 ## v0.1.0 (2026-12-23)
 
 The first version of Plop's website.
