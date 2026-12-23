@@ -86,7 +86,7 @@ func TestPagesStayOnTheirOwnPaths(t *testing.T) {
 	s, _, _ := newSite(t, 200, published)
 	h := s.Handler()
 	links := regexp.MustCompile(`(?:href|src)="([^"]*)"`)
-	allowed := regexp.MustCompile(`^(/|/download|/privacy|/login|/app|#[a-z]+|/site/[^?]+\?v=[0-9a-f]+|https://github\.(com|example)/.*)$`)
+	allowed := regexp.MustCompile(`^(/|/download|/privacy|/app|#[a-z]+|/site/[^?]+\?v=[0-9a-f]+|https://github\.(com|example)/.*)$`)
 	for _, page := range []string{"/", "/download", "/privacy", "/nothing"} {
 		for _, m := range links.FindAllStringSubmatch(get(t, h, page).Body.String(), -1) {
 			if !allowed.MatchString(m[1]) {
