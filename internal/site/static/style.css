@@ -93,6 +93,12 @@ h1 { font-size: clamp(1.65rem, 6vw, 2.25rem); line-height: 1.15; letter-spacing:
 .card p { margin-top: 8px; }
 .card li p { margin-top: 0; color: var(--muted); }
 
+/* Wider than the text, with the phone in front of the PC. */
+.shots { position: relative; width: min(960px, 100vw - 40px); margin: 4px 0 44px; left: 50%; transform: translateX(-50%); }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; }
+.shots picture + picture { position: absolute; right: 3%; bottom: -36px; width: 23%; }
+.shots picture + picture img { border-radius: 18px; box-shadow: 0 10px 32px rgb(0 0 0 / 0.28); }
+
 .steps { list-style: none; counter-reset: step; margin-top: 12px; display: flex; flex-direction: column; gap: 14px; }
 .steps li { counter-increment: step; position: relative; padding-left: 44px; min-height: 30px; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--selected); color: var(--text); font-weight: 700; font-size: 0.9rem; }
@@ -119,6 +125,10 @@ footer a { display: inline-block; padding: 4px 0; }
   header { padding: 10px 14px; }
   .hero { padding: 28px 18px 22px; }
   .card { padding: 22px 18px; }
+  .shots { width: 100%; margin-bottom: 32px; }
+  .shots picture + picture { width: 31%; right: 2%; bottom: -26px; }
+  .shots img { border-radius: 10px; }
+  .shots picture + picture img { border-radius: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

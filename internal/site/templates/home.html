@@ -11,6 +11,11 @@
   <p class="note">{{if .Found}}Version {{.Release.Version}} for Windows 10 and 11.{{else}}For Windows 10 and 11.{{end}}</p>
 </section>
 
+<div class="shots">
+  <picture><source srcset="{{asset "pc-dark.webp"}}" media="(prefers-color-scheme: dark)"><img src="{{asset "pc-light.webp"}}" alt="Plop on a PC: photos, a video, links and messages from a phone, shown as tiles." width="1280" height="800"></picture>
+  <picture><source srcset="{{asset "phone-dark.webp"}}" media="(prefers-color-scheme: dark)"><img src="{{asset "phone-light.webp"}}" alt="Plop on a phone: an Inbox with photos sent from two computers." width="585" height="1266"></picture>
+</div>
+
 <section class="card" aria-labelledby="how">
   <h2 id="how">How it works</h2>
   <ol class="steps">
