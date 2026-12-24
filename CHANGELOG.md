@@ -4,6 +4,7 @@
 
 ### Added
 
+- The home page shows Plop on a PC and on a phone.
 - The privacy page says what a push service sees when notifications are on, and how long the server keeps the record of a send.
 
 ### Changed
