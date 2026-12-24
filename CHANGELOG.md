@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.1.2 (unreleased)
+
+### Added
+
+- The privacy page says what a push service sees when notifications are on, and how long the server keeps the record of a send.
+
+### Changed
+
+- The privacy page says that the server can also read the colors of tags and which ones are pinned, and that it keeps deleted tags in the list for 180 days.
+- The home page says that sends go both ways, between phone and PC.
+
 ## v0.1.1 (2026-12-23)
 
 ### Fixed

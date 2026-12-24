@@ -1,7 +1,7 @@
 # plop-web
 
 The website for [Plop](https://github.com/lsariol/plop), which sends messages, photos and files
-from your phone to your Windows PC, at plop.mobasity.com.
+between your phone and your Windows PC, at plop.mobasity.com.
 
 ## Features
 
