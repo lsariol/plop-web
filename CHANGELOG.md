@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.3 (2026-12-25)
+
+### Changed
+
+- The privacy page says when files go straight between two devices, which addresses the server passes on for that, whose service finds a device's public address, and that direct connections can be turned off.
+
 ## v0.1.2 (2026-12-24)
 
 ### Added
