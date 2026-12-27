@@ -1,5 +1,4 @@
-// Package site serves Plop's website: its pages, its files under /site/ and the desktop app's
-// update feed. It shares its address with the Plop server, so it answers nothing else.
+// Package site serves Plop's website and the desktop app's update feed, at an address shared with the Plop server.
 package site
 
 import (
@@ -167,8 +166,7 @@ func (s *Site) update(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// static serves one file under /site/, kept for a year when it's asked for by its current hash,
-// since that address changes with the file, and for an hour otherwise.
+// static serves one file under /site/, cached for a year only when it's asked for by its current hash.
 func (s *Site) static(w http.ResponseWriter, r *http.Request) {
 	name := r.PathValue("file")
 	hash, ok := s.hashes[name]
