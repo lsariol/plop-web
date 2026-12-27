@@ -1,5 +1,4 @@
-# Source, modules and gcc (for -race), shared by the test and build stages.
-# The Go version matches go.mod's; they're bumped together.
+# Shared by the test and build stages; gcc is for -race. The Go version matches go.mod's.
 FROM golang:1.27.5-alpine AS source
 RUN apk add --no-cache gcc musl-dev
 WORKDIR /app
@@ -7,8 +6,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 
-# Built before every deploy: a failure stops the deploy.
-# The cache mount keeps Go's compiled packages between builds, so only what changed is compiled.
+# Built before every deploy: a failure stops the deploy. The cache mount keeps compiled packages between builds.
 FROM source AS test
 RUN unformatted="$(gofmt -l .)" && [ -z "$unformatted" ] || { echo "These files need gofmt:"; echo "$unformatted"; exit 1; }
 RUN --mount=type=cache,target=/root/.cache/go-build go vet ./...

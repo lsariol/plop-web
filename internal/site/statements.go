@@ -1,7 +1,6 @@
 package site
 
-// Statements are what the pages promise about how Plop works. Each is written here once, so a
-// change in Plop means changing one line.
+// Statements are what the pages promise about how Plop works, each written once.
 type Statements struct {
 	Summary, Accounts, Queue, Verified, Marked                                 string
 	Encrypted, ServerSees, TagNames, Expiry, Direct, STUN, WebCode, OpenSource string
